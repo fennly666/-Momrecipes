@@ -30,6 +30,25 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
 .search{width:100%;height:48px;padding:0 15px 0 43px;border:1px solid var(--line);border-radius:14px;background:#111a2b;color:var(--text);outline:none}
 .search:focus,.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}
 .select{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#111a2b;color:var(--text);outline:none}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.tab{padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:#111a2b;color:var(--muted);font-weight:650}
+.tab.active{background:#a78bfa20;border-color:#8b5cf6;color:#e5dcff}
+.online-search{display:flex;gap:10px;margin-bottom:10px}
+.online-search input{flex:1;min-width:0;height:48px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:#111a2b;color:var(--text);outline:none}
+.online-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}
+.online-note{font-size:12px;color:var(--muted);margin:0 0 18px 2px;line-height:1.5}
+.online-card{background:linear-gradient(155deg,#172239,#111a2b);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}
+.online-card img{width:100%;height:190px;object-fit:cover;display:block;background:var(--surface2)}
+.online-card-body{padding:16px}
+.online-card h2{font-size:17px;margin-bottom:7px}
+.online-card p{font-size:13px;line-height:1.55;color:#b8c3d6;margin-bottom:12px}
+.online-card .online-actions{display:flex;gap:8px;flex-wrap:wrap}
+.online-card .online-actions button,.online-card .online-actions a{font-size:12px;text-decoration:none;padding:9px 11px;border-radius:10px}
+.online-link{border:1px solid var(--line);color:#d8ccff;background:transparent}
+.online-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.view[hidden]{display:none!important}
+@media(max-width:850px){.online-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.online-results{grid-template-columns:1fr}.online-search{flex-wrap:wrap}.online-search .btn{width:100%}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chip{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:13px;transition:.15s}
 .chip.active,.chip:hover{background:#a78bfa20;border-color:#8b5cf6;color:#ddd2ff}
@@ -93,18 +112,33 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
     <button class="btn" id="addBtn">＋ Добавить</button>
   </header>
 
-  <div class="toolbar">
-    <div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Найти блюдо или ингредиент..." autocomplete="off"></div>
-    <select class="select" id="sort" aria-label="Сортировка">
-      <option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="az">По названию А–Я</option>
-    </select>
-  </div>
-  <div class="filters">
-    <button class="chip active" data-filter="all">Все рецепты</button>
-    <button class="chip" data-filter="favorites">Избранное ♥</button>
-  </div>
-  <div class="stats" id="stats"></div>
-  <main class="list" id="list"></main>
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab active" data-view="mine">Мои рецепты</button>
+    <button class="tab" data-view="online">Поиск в интернете</button>
+  </nav>
+  <section class="view" id="mineView">
+    <div class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Найти блюдо или ингредиент..." autocomplete="off"></div>
+      <select class="select" id="sort" aria-label="Сортировка">
+        <option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="az">По названию А–Я</option>
+      </select>
+    </div>
+    <div class="filters">
+      <button class="chip active" data-filter="all">Все рецепты</button>
+      <button class="chip" data-filter="favorites">Избранное ♥</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <main class="list" id="list"></main>
+  </section>
+  <section class="view" id="onlineView" hidden>
+    <form class="online-search" id="onlineSearchForm">
+      <input id="onlineQuery" placeholder="Введите по-русски: курица, паста, суп..." autocomplete="off" aria-label="Поиск рецептов в интернете">
+      <button class="btn" id="onlineSearchBtn" type="submit">Найти рецепты</button>
+    </form>
+    <p class="online-note">Пишите по-русски — сайт попробует перевести запрос и найти подходящие блюда в международной базе. Названия и рецепты в результатах могут быть на английском.</p>
+    <div class="stats" id="onlineStatus">Введите название блюда на русском или английском.</div>
+    <div class="online-results" id="onlineResults"></div>
+  </section>
 </div>
 
 <div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
@@ -225,6 +259,158 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
     canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
     return canvas.toDataURL('image/jpeg',.78);
   }
+
+  let onlineMeals = [];
+  function showView(name){
+    const online=name==='online';
+    $('mineView').hidden=online;$('onlineView').hidden=!online;
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  }
+  function mealIngredients(meal){
+    const parts=[];
+    for(let i=1;i<=20;i++){
+      const ingredient=(meal['strIngredient'+i]||'').trim();
+      const measure=(meal['strMeasure'+i]||'').trim();
+      if(ingredient)parts.push(`${measure?measure+' ':''}${ingredient}`);
+    }
+    return parts;
+  }
+  function renderOnline(meals){
+    const target=$('onlineResults');
+    if(!meals.length){target.innerHTML='';return;}
+    target.innerHTML=meals.map((m,index)=>{
+      const ingredients=mealIngredients(m);
+      const summary=(m._ruIngredients||ingredients).slice(0,5).join(', ')+((m._ruIngredients||ingredients).length>5?'…':'');
+      const source=m.strSource&&/^https?:\/\//i.test(m.strSource)?m.strSource:'';
+      return `<article class="online-card">
+        ${m.strMealThumb?`<img src="${escapeHtml(m.strMealThumb)}" alt="${escapeHtml(m._ruTitle||m.strMeal)}" loading="lazy">`:'<div class="no-photo">🍽️</div>'}
+        <div class="online-card-body"><h2>${escapeHtml(m._ruTitle||m.strMeal||'Рецепт')}</h2>
+          <p>${escapeHtml([m._ruArea||m.strArea,m._ruCategory||m.strCategory].filter(Boolean).join(' · ')||'Рецепт')}<br>${escapeHtml(summary||'Ингредиенты не указаны')}</p>
+          <div class="online-actions"><button class="btn" type="button" data-save-online="${index}">＋ В мои рецепты</button>
+          ${source?`<a class="online-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Оригинал ↗</a>`:''}</div>
+        </div></article>`;
+    }).join('');
+  }
+  async function translateToRussian(text){
+    if(!text||!/[a-z]/i.test(text))return text||'';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+    try{
+      const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q='+encodeURIComponent(text);
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw new Error('Перевод недоступен');
+      const data=await response.json();
+      const translated=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join('').trim():'';
+      return translated||text;
+    }catch{return text;}
+    finally{clearTimeout(timer);}
+  }
+  async function translateMeal(meal){
+    const ingredients=mealIngredients(meal);
+    const originalContent=`Ингредиенты:\n${ingredients.map(x=>'• '+x).join('\n')}\n\nПриготовление:\n${meal.strInstructions||'Инструкция не указана.'}`;
+    const [title,content,area,category]=await Promise.all([
+      translateToRussian(meal.strMeal||'Рецепт'),
+      translateToRussian(originalContent),
+      translateToRussian(meal.strArea||''),
+      translateToRussian(meal.strCategory||'')
+    ]);
+    meal._ruTitle=title;meal._ruContent=content;
+    meal._ruArea=area;meal._ruCategory=category;
+    // Отдельно переводим список ингредиентов для короткого описания карточки.
+    meal._ruIngredients=await Promise.all(ingredients.map(x=>translateToRussian(x)));
+    return meal;
+  }
+  const ruFoodWords = {
+    'курица':'chicken','курицу':'chicken','курицей':'chicken','куриный':'chicken',
+    'говядина':'beef','говядину':'beef','свинина':'pork','свинину':'pork',
+    'рыба':'fish','рыбу':'fish','лосось':'salmon','креветки':'shrimp',
+    'картошка':'potato','картофель':'potato','рис':'rice','макароны':'pasta',
+    'паста':'pasta','спагетти':'spaghetti','суп':'soup','салат':'salad',
+    'пицца':'pizza','бургер':'burger','гамбургер':'hamburger','сыр':'cheese',
+    'яйца':'egg','яйцо':'egg','грибы':'mushroom','грибной':'mushroom',
+    'овощи':'vegetable','овощной':'vegetable','фасоль':'beans','томат':'tomato',
+    'помидоры':'tomato','огурец':'cucumber','морковь':'carrot','лук':'onion',
+    'чеснок':'garlic','яблоко':'apple','банан':'banana','шоколад':'chocolate',
+    'торт':'cake','печенье':'cookie','блины':'pancake','сырники':'cheese',
+    'омлет':'omelette','завтрак':'breakfast','десерт':'dessert',
+    'лазанья':'lasagna','карбонара':'carbonara','тако':'taco','рагу':'stew',
+    'борщ':'borscht','плов':'pilaf','каша':'porridge','сэндвич':'sandwich'
+  };
+  function localFoodTranslation(text){
+    let result=text.toLocaleLowerCase('ru');
+    Object.keys(ruFoodWords).sort((a,b)=>b.length-a.length).forEach(word=>{
+      result=result.replace(new RegExp('(^|[^а-яё])'+word+'(?=$|[^а-яё])','gi'),(match,prefix)=>prefix+ruFoodWords[word]);
+    });
+    return result;
+  }
+  async function translateSearchQuery(text){
+    // Сначала пробуем полноценный перевод, затем используем встроенный словарь.
+    const dictionary=localFoodTranslation(text);
+    if(!/[а-яё]/i.test(text))return [text];
+    try{
+      const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=en&dt=t&q='+encodeURIComponent(text);
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+      try{
+        const response=await fetch(url,{signal:controller.signal});
+        if(response.ok){
+          const data=await response.json();
+          const translated=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join('').trim():'';
+          const wordTerms=text.toLocaleLowerCase('ru').split(/[^а-яё]+/).map(word=>ruFoodWords[word]).filter(Boolean);
+          const candidates=[translated,dictionary,...wordTerms].filter(Boolean);
+          return [...new Set(candidates)];
+        }
+      } finally {clearTimeout(timer);}
+    }catch(error){/* Используем встроенный словарь, если переводчик недоступен. */}
+    const wordTerms=text.toLocaleLowerCase('ru').split(/[^а-яё]+/).map(word=>ruFoodWords[word]).filter(Boolean);
+    return [...new Set([dictionary,...wordTerms])];
+  }
+  async function fetchMealsByName(name){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const url='https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(name);
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw new Error('Сервер базы рецептов ответил ошибкой '+response.status);
+      const data=await response.json();
+      return Array.isArray(data.meals)?data.meals:[];
+    } finally {clearTimeout(timer);}
+  }
+  async function searchOnline(query){
+    const status=$('onlineStatus'),button=$('onlineSearchBtn');
+    const clean=query.trim();
+    if(!clean){status.textContent='Введите название блюда для поиска.';$('onlineQuery').focus();return;}
+    button.disabled=true;button.textContent='Ищем…';
+    status.textContent='Подготавливаем запрос…';$('onlineResults').innerHTML='';onlineMeals=[];
+    try{
+      const searchTerms=await translateSearchQuery(clean);
+      status.textContent='Ищем: '+searchTerms.join(' / ')+' …';
+      const results=await Promise.all(searchTerms.map(term=>fetchMealsByName(term)));
+      const unique=new Map();
+      results.flat().forEach(meal=>{if(meal?.idMeal)unique.set(meal.idMeal,meal)});
+      onlineMeals=[...unique.values()].slice(0,12);
+      if(onlineMeals.length){
+        status.textContent=`Найдено: ${onlineMeals.length}. Переводим названия и инструкции на русский…`;
+        onlineMeals=await Promise.all(onlineMeals.map(meal=>translateMeal(meal)));
+        status.textContent=`Найдено рецептов: ${onlineMeals.length}. Названия, ингредиенты и приготовление переведены на русский язык.`;
+        renderOnline(onlineMeals);
+      }else{
+        status.textContent='По этому запросу рецепты не нашлись. Попробуйте другое название или более короткий запрос (например: курица, рыба, паста).';
+      }
+    }catch(error){
+      status.textContent=error.name==='AbortError'
+        ?'Поиск занял слишком много времени. Проверьте интернет и попробуйте ещё раз.'
+        :'Не удалось подключиться к базе рецептов. Проверьте интернет. Если сайт открыт как файл, попробуйте открыть его в другом браузере.';
+    }finally{button.disabled=false;button.textContent='Найти рецепты';}
+  }
+  $('onlineSearchForm').addEventListener('submit',e=>{e.preventDefault();searchOnline($('onlineQuery').value)});
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
+  $('onlineResults').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-save-online]');if(!btn)return;
+    const meal=onlineMeals[Number(btn.dataset.saveOnline)];if(!meal)return;
+    if(recipes.some(r=>r.externalId===meal.idMeal)){toast('Этот рецепт уже есть в вашей коллекции');return;}
+    const ingredients=mealIngredients(meal);
+    const content=meal._ruContent||`Ингредиенты:\n${ingredients.map(x=>'• '+x).join('\n')}\n\nПриготовление:\n${meal.strInstructions||'Инструкция не указана.'}`;
+    recipes.unshift({id:makeId(),externalId:meal.idMeal,title:meal._ruTitle||meal.strMeal,content,photo:meal.strMealThumb||null,created:Date.now(),favorite:false});
+    if(persist()){render();toast('Рецепт добавлен в вашу коллекцию');btn.textContent='✓ Добавлено';btn.disabled=true;}
+  });
 
   $('addBtn').addEventListener('click',()=>openEditor());
   $('search').addEventListener('input',render);$('sort').addEventListener('change',render);
