@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111827">
-<title>Мои рецепты</title>
+<meta name="description" content="Личная кулинарная книга, поиск рецептов и подборки блюд на русском языке.">
+<title>Кулинарная книга — рецепты и идеи</title>
 <style>
 :root{
   color-scheme:dark;--bg:#0b1020;--surface:#121a2d;--surface2:#19243b;
@@ -48,6 +49,12 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
 .online-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .view[hidden]{display:none!important}
 @media(max-width:850px){.online-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recommend-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 12px}
+.recommend-head h2{font-size:20px;margin-bottom:5px}
+.recommend-head .online-note{margin:0}
+.recommendation-filters{margin-top:17px}
+.recommendation-filters .chip{padding:9px 14px}
+@media(max-width:560px){.recommend-head{align-items:flex-start;flex-direction:column}.recommend-head .btn{width:100%}}
 @media(max-width:560px){.online-results{grid-template-columns:1fr}.online-search{flex-wrap:wrap}.online-search .btn{width:100%}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chip{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:13px;transition:.15s}
@@ -100,6 +107,73 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
  .thumb{height:205px}.toolbar{gap:9px}.select{flex:1}
  .modal{padding:19px;border-radius:20px}.overlay{align-items:flex-end;padding:0}.modal{border-radius:22px 22px 0 0;max-height:92vh}
 }
+
+/* ===== Большое обновление интерфейса ===== */
+:root{--bg:#090d19;--surface:#111a2d;--surface2:#1a2740;--line:#2b3a56;--accent:#b69cff;--accent2:#8054f6;--glow:#8b5cf633}
+body{background:radial-gradient(ellipse at 12% -8%,#49307855 0,transparent 34%),radial-gradient(ellipse at 95% 12%,#164e6350 0,transparent 28%),var(--bg);padding:30px 22px 70px}
+.app{max-width:1220px}
+.topbar{margin-bottom:20px}
+.brand-icon{width:54px;height:54px;border-radius:18px;font-size:28px}
+.subtitle{font-size:13px}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:27px;padding:27px 30px;margin:0 0 22px;background:linear-gradient(115deg,#241a43 0%,#17223c 55%,#123044 100%);box-shadow:0 22px 60px #0003}
+.hero:after{content:"🍜";position:absolute;right:35px;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(70px,12vw,130px);opacity:.15;filter:grayscale(.2);pointer-events:none}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#c4b5fd;margin-bottom:9px}
+.hero h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.7px;margin-bottom:8px;max-width:700px}
+.hero p{color:#c3cbe0;max-width:620px;line-height:1.55;font-size:14px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-stat{padding:9px 13px;border:1px solid #ffffff18;background:#ffffff0b;border-radius:13px;color:#e5e7eb;font-size:12px}
+.hero-stat b{color:#fff;font-size:15px;margin-right:5px}
+.tabs{position:sticky;top:10px;z-index:5;backdrop-filter:blur(18px);background:#10182be8;border:1px solid #ffffff12;padding:6px;border-radius:17px;box-shadow:0 10px 30px #0003;margin-bottom:23px}
+.tab{border-radius:12px;padding:12px 17px;font-weight:700;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#a78bfa,#7043df);box-shadow:0 5px 18px #7c3aed44}
+.view{animation:appear .28s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.toolbar{margin-bottom:14px}
+.search,.select,.online-search input{background:#121d32;border:1px solid #2a3954;border-radius:14px;transition:border .2s,box-shadow .2s}
+.search:focus,.select:focus,.online-search input:focus,.field input:focus,.field textarea:focus{outline:none;border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
+.filters{gap:8px;margin-bottom:16px}
+.chip{border:1px solid #2b3a56;background:#121b2e;color:#b9c5d9;transition:.18s}
+.chip:hover{border-color:#9b83e9;color:#fff;transform:translateY(-1px)}
+.chip.active{background:#6d4acb;border-color:#9878ed;color:white;box-shadow:0 5px 15px #7043df33}
+.stats{font-size:12px;color:#aab7ce;margin:10px 2px 16px}
+.list{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.card,.online-card{background:linear-gradient(160deg,#17233a,#111a2c);border:1px solid #ffffff0d;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px #0002;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover,.online-card:hover{transform:translateY(-4px);border-color:#a78bfa55;box-shadow:0 18px 38px #0004}
+.thumb,.online-card>img{height:190px;object-fit:cover}
+.card:after{content:"";position:absolute}
+.card-body{padding:16px 17px 17px}
+.card-body h2,.online-card-body h2{font-size:16px;line-height:1.35;letter-spacing:-.2px}
+.card-body p{color:#9eacc4;line-height:1.5;font-size:12px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin-top:14px;padding-top:11px;border-top:1px solid #ffffff0d;color:#8392aa}
+.actions{top:11px;right:11px}
+.icon-btn{background:#101827d9;border:1px solid #ffffff20;backdrop-filter:blur(10px)}
+.icon-btn:hover{background:#493078}
+.no-photo{background:radial-gradient(circle at 30% 20%,#3e3267,#1b2b42);color:#c4b5fd;min-height:180px;font-size:48px}
+.online-results{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:17px}
+.online-card-body{padding:15px}
+.online-card-body p{line-height:1.55}
+.online-actions{align-items:center;flex-wrap:wrap}
+.online-actions .btn{padding:10px 12px;font-size:12px}
+.online-link{font-size:12px}
+.recommend-head{padding:20px 21px;border-radius:20px;border:1px solid #ffffff10;background:linear-gradient(110deg,#1d2340,#172d3a);margin-bottom:15px}
+.recommend-head h2{font-size:23px}
+.recommendation-filters{padding:4px 0 2px}
+.empty{border:1px dashed #465574;background:#111a2d;border-radius:20px;padding:42px 22px;color:#aab7ce;text-align:center;line-height:1.7}
+.empty strong{display:block;color:#fff;font-size:19px;margin-bottom:5px}
+.overlay{backdrop-filter:blur(12px);background:#050814bb}
+.modal{background:linear-gradient(160deg,#1a2740,#10192b);border:1px solid #ffffff18;box-shadow:0 25px 90px #0009;border-radius:24px}
+.modal-head{border-bottom:1px solid #ffffff12;padding-bottom:15px}
+.field input,.field textarea{background:#0d1628;border:1px solid #2b3a56;border-radius:12px}
+.photo-box{border:1px dashed #536581;background:#111c30;border-radius:16px}
+.toast{border:1px solid #ffffff20;box-shadow:0 12px 35px #0007;backdrop-filter:blur(15px)}
+button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3px}
+@media(max-width:650px){body{padding:17px 13px 45px}.hero{padding:22px 19px}.hero:after{right:12px;opacity:.1}.tabs{top:5px}.tab{padding:10px 11px;font-size:12px}.list,.online-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.thumb,.online-card>img{height:130px}.card-body,.online-card-body{padding:11px}.card-body h2,.online-card-body h2{font-size:13px}.card-body p,.online-card-body p{font-size:11px}.actions{gap:4px}.icon-btn{width:29px;height:29px}.online-actions .btn{width:100%;padding:9px 7px}.recommend-head{padding:16px}.recommend-head h2{font-size:19px}}
+@media(max-width:390px){.list,.online-results{grid-template-columns:1fr}.thumb,.online-card>img{height:190px}}
+
+
+.clear-search{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:29px;height:29px;border:0;border-radius:9px;background:#26344c;color:#cbd5e1;font-size:20px;line-height:1}
+.clear-search:hover{background:#493078;color:#fff}
+
 </style>
 </head>
 <body>
@@ -112,13 +186,25 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
     <button class="btn" id="addBtn">＋ Добавить</button>
   </header>
 
+  <section class="hero" aria-label="Приветствие">
+    <div class="hero-kicker">Твоя кулинарная территория</div>
+    <h2>Что сегодня приготовим?</h2>
+    <p>Собирай любимые рецепты, открывай новые блюда и находи идеи для завтрака, обеда или ужина.</p>
+    <div class="hero-stats">
+      <span class="hero-stat"><b id="heroRecipeCount">0</b>сохранено</span>
+      <span class="hero-stat"><b id="heroFavoriteCount">0</b>в избранном</span>
+      <span class="hero-stat">✨ Новые идеи каждый день</span>
+    </div>
+  </section>
+
   <nav class="tabs" aria-label="Разделы">
     <button class="tab active" data-view="mine">Мои рецепты</button>
+    <button class="tab" data-view="recommendations">Рекомендации</button>
     <button class="tab" data-view="online">Поиск в интернете</button>
   </nav>
   <section class="view" id="mineView">
     <div class="toolbar">
-      <div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Найти блюдо или ингредиент..." autocomplete="off"></div>
+      <div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Найти блюдо или ингредиент..." autocomplete="off"><button type="button" class="clear-search" id="clearSearch" aria-label="Очистить поиск">×</button></div>
       <select class="select" id="sort" aria-label="Сортировка">
         <option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="az">По названию А–Я</option>
       </select>
@@ -130,12 +216,29 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
     <div class="stats" id="stats"></div>
     <main class="list" id="list"></main>
   </section>
+  <section class="view" id="recommendationsView" hidden>
+    <div class="recommend-head">
+      <div><h2>Подборка блюд</h2><p class="online-note">Новые идеи из большой международной базы рецептов. Названия показываются на русском.</p></div>
+      <button class="btn" id="refreshRecommendations" type="button">↻ Обновить</button>
+    </div>
+    <div class="filters recommendation-filters" id="recommendationFilters">
+      <button class="chip active" data-recommend-filter="all">Все блюда</button>
+      <button class="chip" data-recommend-filter="lunch">На обед</button>
+      <button class="chip" data-recommend-filter="soups">Супы</button>
+      <button class="chip" data-recommend-filter="breakfast">Завтраки</button>
+      <button class="chip" data-recommend-filter="dinner">На ужин</button>
+      <button class="chip" data-recommend-filter="dessert">Десерты</button>
+      <button class="chip" data-recommend-filter="vegetarian">Без мяса</button>
+    </div>
+    <div class="stats" id="recommendationStatus">Загружаем подборку блюд…</div>
+    <div class="online-results" id="recommendationResults"></div>
+  </section>
   <section class="view" id="onlineView" hidden>
     <form class="online-search" id="onlineSearchForm">
       <input id="onlineQuery" placeholder="Введите по-русски: курица, паста, суп..." autocomplete="off" aria-label="Поиск рецептов в интернете">
       <button class="btn" id="onlineSearchBtn" type="submit">Найти рецепты</button>
     </form>
-    <p class="online-note">Пишите по-русски — сайт попробует перевести запрос и найти подходящие блюда в международной базе. Названия и рецепты в результатах могут быть на английском.</p>
+    <p class="online-note">Пишите по-русски — сайт найдёт блюда в международной базе и переведёт названия, ингредиенты и приготовление.</p>
     <div class="stats" id="onlineStatus">Введите название блюда на русском или английском.</div>
     <div class="online-results" id="onlineResults"></div>
   </section>
@@ -201,6 +304,8 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
     return new Date(value).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
   }
   function render(){
+    $('heroRecipeCount').textContent=recipes.length;
+    $('heroFavoriteCount').textContent=recipes.filter(r=>r.favorite).length;
     const query=$('search').value.trim().toLocaleLowerCase('ru');
     let shown=recipes.filter(r=>(activeFilter!=='favorites'||r.favorite)&&
       (r.title+' '+r.content).toLocaleLowerCase('ru').includes(query));
@@ -261,10 +366,15 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
   }
 
   let onlineMeals = [];
+  let recommendationMeals = [];
+  let recommendationFilter = 'all';
+  let recommendationsLoaded = false;
   function showView(name){
-    const online=name==='online';
-    $('mineView').hidden=online;$('onlineView').hidden=!online;
+    $('mineView').hidden=name!=='mine';
+    $('onlineView').hidden=name!=='online';
+    $('recommendationsView').hidden=name!=='recommendations';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+    if(name==='recommendations'&&!recommendationsLoaded) loadRecommendations();
   }
   function mealIngredients(meal){
     const parts=[];
@@ -400,6 +510,124 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
         :'Не удалось подключиться к базе рецептов. Проверьте интернет. Если сайт открыт как файл, попробуйте открыть его в другом браузере.';
     }finally{button.disabled=false;button.textContent='Найти рецепты';}
   }
+
+  const recommendationGroups = {
+    all: ['Beef','Chicken','Pasta','Seafood','Vegetarian','Vegan','Breakfast','Dessert','Lamb','Pork','Side','Starter'],
+    lunch: ['Beef','Chicken','Pasta','Seafood','Vegetarian','Vegan','Lamb','Pork'],
+    soups: ['soup','stew','borscht'],
+    breakfast: ['Breakfast'],
+    dinner: ['Beef','Chicken','Seafood','Pasta','Lamb','Pork'],
+    dessert: ['Dessert'],
+    vegetarian: ['Vegetarian','Vegan']
+  };
+  const categoryRu = {
+    Beef:'Говядина',Chicken:'Курица',Pasta:'Паста',Seafood:'Морепродукты',
+    Vegetarian:'Вегетарианское',Vegan:'Веганское',Breakfast:'Завтрак',
+    Dessert:'Десерт',Lamb:'Баранина',Pork:'Свинина',Side:'Гарнир',
+    Starter:'Закуска',Miscellaneous:'Разное'
+  };
+  async function fetchCategoryMeals(category){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c='+encodeURIComponent(category),{signal:controller.signal});
+      if(!response.ok)throw new Error('Ошибка базы рецептов');
+      const data=await response.json();
+      return (data.meals||[]).map(m=>({...m,_sourceCategory:category}));
+    } finally {clearTimeout(timer);}
+  }
+  async function fetchSoupMeals(term){
+    const meals=await fetchMealsByName(term);
+    return meals.map(m=>({...m,_sourceCategory:'soup'}));
+  }
+  function shuffle(items){
+    const copy=[...items];
+    for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+    return copy;
+  }
+  function recommendationMatches(meal){
+    if(recommendationFilter==='all')return true;
+    const c=(meal._sourceCategory||meal.strCategory||'').toLowerCase();
+    const title=(meal.strMeal||'').toLowerCase();
+    if(recommendationFilter==='soups')return c==='soup'||/soup|stew|borscht|broth/i.test(title);
+    if(recommendationFilter==='lunch')return ['beef','chicken','pasta','seafood','vegetarian','vegan','lamb','pork'].includes(c);
+    if(recommendationFilter==='dinner')return ['beef','chicken','seafood','pasta','lamb','pork'].includes(c);
+    if(recommendationFilter==='vegetarian')return ['vegetarian','vegan'].includes(c);
+    if(recommendationFilter==='breakfast')return c==='breakfast';
+    if(recommendationFilter==='dessert')return c==='dessert';
+    return true;
+  }
+  async function loadRecommendations(){
+    const status=$('recommendationStatus'),target=$('recommendationResults');
+    status.textContent='Собираем большую подборку блюд из разных разделов…';
+    target.innerHTML='<div class="empty"><strong>🍳 Готовим подборку</strong>Загружаем блюда и переводим названия. Это может занять немного времени.</div>';
+    recommendationsLoaded=false;
+    try{
+      const categories=recommendationGroups.all;
+      const batches=await Promise.all(categories.map(c=>fetchCategoryMeals(c).catch(()=>[])));
+      let meals=batches.flat();
+      const soupResults=await Promise.all(['soup','stew','borscht'].map(t=>fetchSoupMeals(t).catch(()=>[])));
+      meals=meals.concat(...soupResults);
+      const unique=new Map();
+      meals.forEach(m=>{if(m?.idMeal)unique.set(m.idMeal,m)});
+      recommendationMeals=shuffle([...unique.values()]);
+      // Переводим названия и категории, не загружая инструкции для всей ленты.
+      const chosen=recommendationMeals.slice(0,90);
+      for(let i=0;i<chosen.length;i+=8){
+        await Promise.all(chosen.slice(i,i+8).map(async meal=>{
+          meal._ruTitle=await translateToRussian(meal.strMeal||'Блюдо');
+          meal._ruCategory=categoryRu[meal._sourceCategory]||await translateToRussian(meal.strCategory||meal._sourceCategory||'Блюдо');
+        }));
+      }
+      recommendationMeals=chosen;
+      recommendationsLoaded=true;
+      renderRecommendations();
+    }catch(error){
+      status.textContent='Не удалось загрузить ленту. Проверьте подключение к интернету и нажмите «Обновить».';
+    }
+  }
+  function renderRecommendations(){
+    const target=$('recommendationResults');
+    const meals=recommendationMeals.filter(recommendationMatches);
+    $('recommendationStatus').textContent=meals.length
+      ? `Подобрано блюд: ${meals.length} · Нажмите «В мои рецепты», чтобы сохранить рецепт.`
+      : 'В этой категории пока ничего не найдено.';
+    target.innerHTML=meals.map((m,index)=>{
+      const globalIndex=recommendationMeals.indexOf(m);
+      return `<article class="online-card">
+        ${m.strMealThumb?`<img src="${escapeHtml(m.strMealThumb)}" alt="${escapeHtml(m._ruTitle||m.strMeal)}" loading="lazy">`:'<div class="no-photo">🍽️</div>'}
+        <div class="online-card-body"><h2>${escapeHtml(m._ruTitle||m.strMeal||'Блюдо')}</h2>
+          <p>${escapeHtml(m._ruCategory||'Блюдо')} · Идея для домашнего меню</p>
+          <div class="online-actions"><button class="btn" type="button" data-save-recommendation="${globalIndex}">＋ В мои рецепты</button></div>
+        </div></article>`;
+    }).join('');
+  }
+  async function saveRecommendedMeal(index,button){
+    const meal=recommendationMeals[index];if(!meal)return;
+    if(recipes.some(r=>r.externalId===meal.idMeal)){toast('Этот рецепт уже есть в вашей коллекции');button.textContent='✓ Уже добавлено';button.disabled=true;return;}
+    button.disabled=true;button.textContent='Переводим…';
+    try{
+      await translateMeal(meal);
+      const ingredients=mealIngredients(meal);
+      const content=meal._ruContent||`Ингредиенты:\n${ingredients.map(x=>'• '+x).join('\n')}\n\nПриготовление:\n${meal.strInstructions||'Инструкция не указана.'}`;
+      recipes.unshift({id:makeId(),externalId:meal.idMeal,title:meal._ruTitle||meal.strMeal,content,photo:meal.strMealThumb||null,created:Date.now(),favorite:false});
+      if(persist()){render();toast('Рецепт добавлен в вашу коллекцию');button.textContent='✓ Добавлено';}
+      else {button.disabled=false;button.textContent='＋ В мои рецепты';}
+    }catch(error){button.disabled=false;button.textContent='＋ В мои рецепты';toast('Не удалось сохранить рецепт. Попробуйте ещё раз.')}
+  }
+  $('recommendationFilters').addEventListener('click',e=>{
+    const button=e.target.closest('[data-recommend-filter]');if(!button)return;
+    recommendationFilter=button.dataset.recommendFilter;
+    $('recommendationFilters').querySelectorAll('.chip').forEach(chip=>chip.classList.toggle('active',chip===button));
+    renderRecommendations();
+  });
+  $('recommendationResults').addEventListener('click',e=>{
+    const button=e.target.closest('[data-save-recommendation]');if(button)saveRecommendedMeal(Number(button.dataset.saveRecommendation),button);
+  });
+  $('refreshRecommendations').addEventListener('click',async()=>{
+    const button=$('refreshRecommendations');button.disabled=true;button.textContent='Загружаем…';
+    try{await loadRecommendations()}finally{button.disabled=false;button.textContent='↻ Обновить'}
+  });
+
   $('onlineSearchForm').addEventListener('submit',e=>{e.preventDefault();searchOnline($('onlineQuery').value)});
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
   $('onlineResults').addEventListener('click',e=>{
@@ -413,7 +641,8 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
   });
 
   $('addBtn').addEventListener('click',()=>openEditor());
-  $('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+  $('search').addEventListener('input',render);
+  $('clearSearch').addEventListener('click',()=>{$('search').value='';render();$('search').focus()});$('sort').addEventListener('change',render);
   document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
     activeFilter=btn.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===btn));render();
   }));
