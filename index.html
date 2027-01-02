@@ -44,7 +44,7 @@ h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px}
 .online-card h2{font-size:17px;margin-bottom:7px}
 .online-card p{font-size:13px;line-height:1.55;color:#b8c3d6;margin-bottom:12px}
 .online-card .online-actions{display:flex;gap:8px;flex-wrap:wrap}
-.online-card .online-actions button,.online-card .online-actions a{font-size:12px;text-decoration:none;padding:9px 11px;border-radius:10px}
+.online-card .online-actions button,.online-card .online-actions a{font-size:12px;text-decoration:none;padding:9px 11px;border-radius:10px}.online-card .online-actions button{white-space:normal}
 .online-link{border:1px solid var(--line);color:#d8ccff;background:transparent}
 .online-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .view[hidden]{display:none!important}
@@ -174,6 +174,85 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
 .clear-search{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:29px;height:29px;border:0;border-radius:9px;background:#26344c;color:#cbd5e1;font-size:20px;line-height:1}
 .clear-search:hover{background:#493078;color:#fff}
 
+
+/* Refined interface */
+:root{
+  --bg:#080d19;--surface:#101a2b;--surface2:#17243a;--line:#263650;
+  --text:#f4f7ff;--muted:#a5b2c8;--accent:#b49aff;--accent2:#8054e8;
+  --green:#42d6a0;--red:#ff718d;--radius:22px;
+}
+body{
+  background:
+    radial-gradient(900px 500px at -8% -12%,rgba(126,87,194,.22),transparent 62%),
+    radial-gradient(800px 460px at 108% 2%,rgba(32,142,160,.13),transparent 58%),
+    linear-gradient(180deg,#0a1020 0%,#080d19 65%,#0b1220 100%);
+  padding:clamp(16px,3vw,34px) 18px 64px;
+}
+.app{max-width:1180px}
+.topbar{
+  position:sticky;top:10px;z-index:20;padding:12px 15px;margin-bottom:26px;
+  border:1px solid rgba(164,184,220,.13);border-radius:20px;
+  background:rgba(12,19,34,.82);backdrop-filter:blur(18px);
+  box-shadow:0 12px 35px rgba(0,0,0,.2)
+}
+.brand-icon{
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(145deg,#b49aff,#6540c8);
+  box-shadow:0 8px 26px rgba(128,84,232,.28)
+}
+.brand h1{letter-spacing:-.7px}
+.btn{
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg,#a78bfa,#7446d0);
+  box-shadow:0 8px 22px rgba(116,70,208,.25);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 12px 28px rgba(116,70,208,.32)}
+.tabs{
+  position:sticky;top:88px;z-index:15;display:flex;gap:8px;
+  padding:9px;margin:0 0 22px;border:1px solid rgba(164,184,220,.12);
+  border-radius:17px;background:rgba(12,19,34,.88);backdrop-filter:blur(16px);
+  box-shadow:0 10px 28px rgba(0,0,0,.16)
+}
+.tab{
+  flex:1;min-height:44px;padding:11px 16px;border-radius:12px;
+  border-color:transparent;background:transparent;color:#aab7cd;
+  transition:background .18s ease,color .18s ease,transform .18s ease
+}
+.tab:hover{background:#ffffff0b;color:#fff}
+.tab.active{
+  color:#fff;background:linear-gradient(135deg,rgba(164,132,255,.25),rgba(108,75,190,.18));
+  border-color:rgba(180,154,255,.34);box-shadow:inset 0 1px rgba(255,255,255,.08)
+}
+.view{animation:refinedIn .24s ease both}
+@keyframes refinedIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+input,textarea,select{
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(167,139,250,.16)
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid #c4b5fd;outline-offset:3px
+}
+.online-card,.recipe-item,.card,.recommend-card{
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.online-card:hover,.recipe-item:hover,.card:hover,.recommend-card:hover{
+  transform:translateY(-3px);border-color:rgba(180,154,255,.4);
+  box-shadow:0 16px 38px rgba(0,0,0,.22)
+}
+@media(max-width:640px){
+  body{padding:12px 11px 40px}
+  .topbar{top:6px;margin-bottom:17px;padding:10px 11px}
+  .tabs{top:72px;gap:4px;padding:6px;margin-bottom:16px}
+  .tab{font-size:12px;padding:10px 5px;min-height:42px}
+  .brand-icon{width:42px;height:42px;border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -185,22 +264,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
     </div>
     <button class="btn" id="addBtn">＋ Добавить</button>
   </header>
-
-  <section class="hero" aria-label="Приветствие">
-    <div class="hero-kicker">Твоя кулинарная территория</div>
-    <h2>Что сегодня приготовим?</h2>
-    <p>Собирай любимые рецепты, открывай новые блюда и находи идеи для завтрака, обеда или ужина.</p>
-    <div class="hero-stats">
-      <span class="hero-stat"><b id="heroRecipeCount">0</b>сохранено</span>
-      <span class="hero-stat"><b id="heroFavoriteCount">0</b>в избранном</span>
-      <span class="hero-stat">✨ Новые идеи каждый день</span>
-    </div>
-  </section>
-
-  <nav class="tabs" aria-label="Разделы">
-    <button class="tab active" data-view="mine">Мои рецепты</button>
-    <button class="tab" data-view="recommendations">Рекомендации</button>
-    <button class="tab" data-view="online">Поиск в интернете</button>
+<nav class="tabs" aria-label="Разделы">
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-view="mine">Мои рецепты</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-view="recommendations">Рекомендации</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-view="online">Поиск в интернете</button>
   </nav>
   <section class="view" id="mineView">
     <div class="toolbar">
@@ -370,11 +437,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
   let recommendationFilter = 'all';
   let recommendationsLoaded = false;
   function showView(name){
-    $('mineView').hidden=name!=='mine';
-    $('onlineView').hidden=name!=='online';
-    $('recommendationsView').hidden=name!=='recommendations';
-    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
-    if(name==='recommendations'&&!recommendationsLoaded) loadRecommendations();
+    const views = {
+      mine: $('mineView'),
+      online: $('onlineView'),
+      recommendations: $('recommendationsView')
+    };
+    if (!Object.prototype.hasOwnProperty.call(views, name)) return;
+    Object.entries(views).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== name;
+    });
+    document.querySelectorAll('.tab[data-view]').forEach(button => {
+      const active = button.dataset.view === name;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    if (name === 'recommendations' && !recommendationsLoaded) loadRecommendations();
   }
   function mealIngredients(meal){
     const parts=[];
@@ -396,7 +473,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
         ${m.strMealThumb?`<img src="${escapeHtml(m.strMealThumb)}" alt="${escapeHtml(m._ruTitle||m.strMeal)}" loading="lazy">`:'<div class="no-photo">🍽️</div>'}
         <div class="online-card-body"><h2>${escapeHtml(m._ruTitle||m.strMeal||'Рецепт')}</h2>
           <p>${escapeHtml([m._ruArea||m.strArea,m._ruCategory||m.strCategory].filter(Boolean).join(' · ')||'Рецепт')}<br>${escapeHtml(summary||'Ингредиенты не указаны')}</p>
-          <div class="online-actions"><button class="btn" type="button" data-save-online="${index}">＋ В мои рецепты</button>
+          <div class="online-actions"><button class="btn" type="button" data-view-online="${index}">Посмотреть рецепт</button><button class="btn" type="button" data-save-online="${index}">＋ В мои рецепты</button>
           ${source?`<a class="online-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Оригинал ↗</a>`:''}</div>
         </div></article>`;
     }).join('');
@@ -597,10 +674,46 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
         ${m.strMealThumb?`<img src="${escapeHtml(m.strMealThumb)}" alt="${escapeHtml(m._ruTitle||m.strMeal)}" loading="lazy">`:'<div class="no-photo">🍽️</div>'}
         <div class="online-card-body"><h2>${escapeHtml(m._ruTitle||m.strMeal||'Блюдо')}</h2>
           <p>${escapeHtml(m._ruCategory||'Блюдо')} · Идея для домашнего меню</p>
-          <div class="online-actions"><button class="btn" type="button" data-save-recommendation="${globalIndex}">＋ В мои рецепты</button></div>
+          <div class="online-actions"><button class="btn" type="button" data-view-recommendation="${globalIndex}">Посмотреть рецепт</button><button class="btn" type="button" data-save-recommendation="${globalIndex}">＋ В мои рецепты</button></div>
         </div></article>`;
     }).join('');
   }
+
+  async function openExternalMealDetail(meal){
+    if(!meal)return;
+    $('detailTitle').textContent=meal._ruTitle||meal.strMeal||'Рецепт';
+    $('detailBody').innerHTML='<p style="color:var(--muted)">Загружаем ингредиенты и способ приготовления…</p>';
+    detail.classList.add('open');document.body.style.overflow='hidden';
+    try{
+      let fullMeal=meal;
+      // Category recommendations only contain a meal ID and thumbnail; fetch full details on demand.
+      if(!meal.strInstructions || !mealIngredients(meal).length){
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),12000);
+        try{
+          const response=await fetch('https://www.themealdb.com/api/json/v1/1/lookup.php?i='+encodeURIComponent(meal.idMeal),{signal:controller.signal});
+          if(!response.ok)throw new Error('Не удалось загрузить рецепт');
+          const data=await response.json();
+          if(!data.meals||!data.meals[0])throw new Error('Рецепт не найден');
+          fullMeal={...data.meals[0],_ruTitle:meal._ruTitle||data.meals[0].strMeal};
+        }finally{clearTimeout(timer);}
+      }
+      await translateMeal(fullMeal);
+      const ingredients=mealIngredients(fullMeal);
+      const ingredientsText=(fullMeal._ruIngredients||ingredients).map(x=>'• '+x).join('\n')||'Ингредиенты не указаны.';
+      const instructions=fullMeal._ruContent
+        ? fullMeal._ruContent.split(/\n\nПриготовление:\n/i).slice(1).join('\n\nПриготовление:\n')||fullMeal._ruContent
+        : fullMeal.strInstructions||'Способ приготовления не указан.';
+      $('detailTitle').textContent=fullMeal._ruTitle||fullMeal.strMeal||'Рецепт';
+      $('detailBody').innerHTML=
+        (fullMeal.strMealThumb?`<img class="detail-photo" src="${escapeHtml(fullMeal.strMealThumb)}" alt="${escapeHtml(fullMeal._ruTitle||fullMeal.strMeal||'Блюдо')}">`:'')+
+        `<h3 style="margin:8px 0 10px">Ингредиенты</h3><div style="white-space:pre-wrap;line-height:1.7">${escapeHtml(ingredientsText)}</div>`+
+        `<h3 style="margin:20px 0 10px">Приготовление</h3><div style="white-space:pre-wrap;line-height:1.7">${escapeHtml(instructions)}</div>`;
+    }catch(error){
+      $('detailBody').innerHTML='<p>Не удалось загрузить полный рецепт. Проверьте подключение к интернету и попробуйте ещё раз.</p>';
+    }
+  }
+
   async function saveRecommendedMeal(index,button){
     const meal=recommendationMeals[index];if(!meal)return;
     if(recipes.some(r=>r.externalId===meal.idMeal)){toast('Этот рецепт уже есть в вашей коллекции');button.textContent='✓ Уже добавлено';button.disabled=true;return;}
@@ -621,7 +734,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
     renderRecommendations();
   });
   $('recommendationResults').addEventListener('click',e=>{
-    const button=e.target.closest('[data-save-recommendation]');if(button)saveRecommendedMeal(Number(button.dataset.saveRecommendation),button);
+    const viewButton=e.target.closest('[data-view-recommendation]');
+    if(viewButton){openExternalMealDetail(recommendationMeals[Number(viewButton.dataset.viewRecommendation)]);return;}
+    const button=e.target.closest('[data-save-recommendation]');
+    if(button)saveRecommendedMeal(Number(button.dataset.saveRecommendation),button);
   });
   $('refreshRecommendations').addEventListener('click',async()=>{
     const button=$('refreshRecommendations');button.disabled=true;button.textContent='Загружаем…';
@@ -631,6 +747,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:3p
   $('onlineSearchForm').addEventListener('submit',e=>{e.preventDefault();searchOnline($('onlineQuery').value)});
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
   $('onlineResults').addEventListener('click',e=>{
+    const viewBtn=e.target.closest('[data-view-online]');
+    if(viewBtn){openExternalMealDetail(onlineMeals[Number(viewBtn.dataset.viewOnline)]);return;}
     const btn=e.target.closest('[data-save-online]');if(!btn)return;
     const meal=onlineMeals[Number(btn.dataset.saveOnline)];if(!meal)return;
     if(recipes.some(r=>r.externalId===meal.idMeal)){toast('Этот рецепт уже есть в вашей коллекции');return;}
